@@ -77,7 +77,7 @@ void dda(float x1, float y1, float x2, float y2)
     float x=x1;
     float y=y1;
 
-    glBegin(GL_POINTS);
+
 
     for(int i=0;i<=steps;i++)
     {
@@ -86,8 +86,54 @@ void dda(float x1, float y1, float x2, float y2)
         y=y+yInc;
     }
 
-    glEnd();
 }
+
+
+void plot(int xc, int yc, int x, int y)
+{
+    glVertex2i(xc + x, yc + y);
+    glVertex2i(xc - x, yc + y);
+    glVertex2i(xc + x, yc - y);
+    glVertex2i(xc - x, yc - y);
+    glVertex2i(xc + y, yc + x);
+    glVertex2i(xc - y, yc + x);
+    glVertex2i(xc + y, yc - x);
+    glVertex2i(xc - y, yc - x);
+}
+
+void Circle(int xc, int yc, int r)
+{
+    int x = 0;
+    int y = r;
+    int d = 1 - r;
+    while(r>=0)
+    {
+
+        while(x <= y)
+        {
+        plot(xc, yc, x, y);
+
+        if(d < 0)
+        {
+            d = d + 2*x + 3;
+        }
+        else
+        {
+            d = d + 2*x - 2*y + 5;
+            y--;
+        }
+
+        x++;
+        }
+        r--;
+        x=0;
+        y=r;
+        d=1-r;
+
+    }
+
+}
+
 
 void display()
 {
@@ -96,6 +142,7 @@ void display()
     glPointSize(5);
     glBegin(GL_POINTS);
     //road
+
     bressenham(0,160,620,160);
     bressenham(980,160,1600,160);
     bressenham(395,0,620,160);
@@ -112,6 +159,9 @@ void display()
     //platform upore
     bressenham(195,405,1405,405);
 
+
+    //Left ar first
+glColor3f(0.1,0.1,0.1);
     bressenham(255,300,255,600);
     bressenham(375,300,375,600);
     bressenham(255,600,375,600);
@@ -124,7 +174,7 @@ void display()
     bressenham(225,640,240,640);
 
 
-
+    //right ar first
     bressenham(1345,300,1345,600);
     bressenham(1225,300,1225,600);
     bressenham(1225,600,1345,600);
@@ -137,7 +187,7 @@ void display()
     bressenham(1375,640,1360,640);
 
 
-
+    //left ar 2nd
 
     bressenham(465,300,465,660);
     bressenham(585,300,585,660);
@@ -152,7 +202,7 @@ void display()
 
 
 
-
+    //right ar second
     bressenham(1135,300,1135,660);
     bressenham(1015,300,1015,660);
     bressenham(1015,660,1135,660);
@@ -164,21 +214,40 @@ void display()
     bressenham(1165,300,1165,700);
     bressenham(1165,700,1150,700);
 
+    glColor3f(0.85,0,0);
+    Circle(803,520,150);
 
-
-
+glColor3f(0.1,0.1,0.1);
+    //middle
     bressenham(690,300,690,700);
     bressenham(795,300,795,700);
-
 
     bressenham(675,300,675,700);
     bressenham(810,300,810,700);
 
-
     bressenham(910,300,910,700);
-
-
     bressenham(925,300,925,700);
+
+
+    //middle ar upore beka outer
+    bressenham(675,700,640,860);
+    bressenham(925,700,960,860);
+    bressenham(640,860,960,860);
+
+    //middle ar upore beka ar inner
+    bressenham(690,700,655,840);
+    bressenham(910,700,945,840);
+    bressenham(945,840,655,840);
+
+    //middle ar upore
+    bressenham(640,880,960,880);
+    bressenham(640,880,640,860);
+    bressenham(960,880,960,860);
+    //middle ar shuja dag
+    bressenham(795,700,795,840);
+    bressenham(810,700,810,840);
+
+glColor3f(0,0,0);
 
     //flag pole
     dda(80,30,80,840);
@@ -186,6 +255,86 @@ void display()
     dda(70,30,80,30);
     dda(70,840,80,840);
 
+
+
+    //flag frame
+    bressenham(70,840,320,840);
+    bressenham(70,700,320,700);
+    bressenham(320,700,320,840);
+    bressenham(70,700,70,840);
+
+    glColor3f(0,0.4,0);
+    for(int y=700;y<=840;y++)
+    {
+        bressenham(70,y,320,y);
+    }
+
+
+    //flag circle
+    glColor3f(0.9,0,0);
+    Circle(185,770,30);
+
+
+    //decorative line left ar first
+    glPointSize(1);
+
+
+
+
+    glColor3f(0.3,0.3,0.3);
+    dda(290,300,290,595);
+    dda(315,300,315,595);
+    dda(340,300,340,595);
+
+
+    dda(500,300,500,655);
+    dda(525,300,525,655);
+    dda(550,300,550,655);
+
+
+    dda(1260,300,1260,595);
+    dda(1285,300,1285,595);
+    dda(1310,300,1310,595);
+
+
+    dda(1050,300,1050,655);
+    dda(1075,300,1075,655);
+    dda(1100,300,1100,655);
+
+
+    dda(713,300,713,700);
+    dda(733,300,733,700);
+    dda(753,300,753,700);
+    dda(773,300,773,700);
+
+    dda(833,300,833,700);
+    dda(853,300,853,700);
+    dda(873,300,873,700);
+    dda(893,300,893,700);
+
+
+    dda(713,700,685,835);
+    dda(733,700,715,835);
+    dda(753,700,744,835);
+    dda(773,700,773,835);
+
+
+
+    dda(833,700,833,835);
+    dda(853,700,863,835);
+    dda(873,700,894,835);
+    dda(893,700,920,835);
+
+
+    //cloud
+    glColor3f(0.95,0.95,0.95);
+    Circle(1310,860,30);
+    Circle(1260,870,35);
+    Circle(1210,860,30);
+
+    Circle(410,900,30);
+    Circle(360,910,35);
+    Circle(310,900,30);
 
 
 
@@ -203,15 +352,15 @@ void display()
 
 void init()
 {
-    glClearColor(1,1,1,0);
-    gluOrtho2D(0,1600,0,880);
+   glClearColor(0.6,0.8,1,0);
+    gluOrtho2D(0,1600,0,1000);
 }
 
 int main(int argc,char** argv)
 {
     glutInit(&argc,argv);
     glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
-    glutInitWindowSize(1600,880);
+    glutInitWindowSize(1600,1000);
     glutCreateWindow("Assignment1");
 
     init();

@@ -1,5 +1,5 @@
 # depslib dependency file v1.0
-1773164933 source:g:\university\assignment2\main.cpp
+1773325761 source:g:\university\assignment2my\main.cpp
 	<windows.h>
 	<GL/glut.h>
 	<math.h>
