@@ -877,7 +877,7 @@
 1526093416 c:\program files\codeblocks\mingw\x86_64-w64-mingw32\include\math.h
 	<crtdefs.h>
 
-1773413088 source:g:\university\8th sem\graphics\codes\assignment1\main.cpp
+1773557643 source:g:\university\8th sem\graphics\codes\assignment1\main.cpp
 	<windows.h>
 	<GL/glut.h>
 	<math.h>

@@ -129,7 +129,6 @@ void Circle(int xc, int yc, int r)
         x=0;
         y=r;
         d=1-r;
-
     }
 
 }
@@ -141,14 +140,61 @@ void display()
     glColor3f(0,0,0);
     glPointSize(5);
     glBegin(GL_POINTS);
+    glColor3f(0.53, 0.81, 0.98);
+    //sky
+    for(int y=1000; y>=405; y-- )
+    {
+        bressenham(0,y,1600,y);
+    }
+
+    //ground
+    glColor3f(0.2,0.7,0.3);
+    for(int y=405; y>=0; y-- )
+    {
+        bressenham(0,y,1600,y);
+    }
+
+    //road color
+    glColor3f(0.75f, 0.75f, 0.75f);
+    float leftroad = (620.0 - 395.0) / (160.0 - 0.0);
+    float rightroad = (980.0 - 1205.0) / (160.0 - 0.0);
+    for(int y = 0; y <= 175; y++)
+    {
+        int xl = 395 +leftroad* y;
+        int xr = 1205 +rightroad* y;
+        bressenham(xl, y, xr, y);
+    }
+
     //road
+    glColor3f(0, 0,0 );
 
     bressenham(0,160,620,160);
     bressenham(980,160,1600,160);
     bressenham(395,0,620,160);
     bressenham(1205,0,980,160);
 
-    //platform ar niche
+
+    glColor3f(0.80f, 0.50f, 0.45f); // soft muted reddish concrete
+    float leftSlope = (195.0 - 90) / (400.0 - 220);
+    float rightSlope = (1400.0 - 1505) / (400.0 - 220);
+
+    for(int y = 225; y <= 400; y++)
+    {
+        int xl = 97 + leftSlope * (y - 225);
+        int xr = 1503 + rightSlope * (y - 225);
+
+        bressenham(xl, y, xr, y);
+    }
+    for(int x=95; x<=1505; x++)
+    {
+        for(int y=180; y<=215; y++)
+        {
+            bressenham(x,y,x,y);
+        }
+    }
+
+    glColor3f(0, 0,0 );
+     //platform ar niche
     bressenham(90,175,90,220);
     bressenham(1510,175,1510,220);
     bressenham(90,220,1510,220);
@@ -161,7 +207,7 @@ void display()
 
 
     //Left ar first
-glColor3f(0.1,0.1,0.1);
+    glColor3f(0.1,0.1,0.1);
     bressenham(255,300,255,600);
     bressenham(375,300,375,600);
     bressenham(255,600,375,600);
@@ -246,6 +292,9 @@ glColor3f(0.1,0.1,0.1);
     //middle ar shuja dag
     bressenham(795,700,795,840);
     bressenham(810,700,810,840);
+
+    glColor3f(0.9f, 0.9f, 0.9f); // light gray for pillar fill
+
 
 glColor3f(0,0,0);
 
@@ -352,7 +401,7 @@ glColor3f(0,0,0);
 
 void init()
 {
-   glClearColor(0.6,0.8,1,0);
+    glClearColor(1,1,1,0);
     gluOrtho2D(0,1600,0,1000);
 }
 
